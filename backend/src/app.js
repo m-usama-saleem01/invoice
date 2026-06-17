@@ -4,6 +4,7 @@ require('dotenv').config();
 
 const testRoutes = require('./routes/testRoutes');
 const authRoutes = require('./routes/authRoutes');
+const clientRoutes = require('./routes/clientRoutes');
 
 const app = express();
 
@@ -19,6 +20,7 @@ app.get('/', (req, res) => {
 // Routes
 app.use('/api', testRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/clients', clientRoutes);
 
 const PORT = process.env.PORT || 5000;
 
