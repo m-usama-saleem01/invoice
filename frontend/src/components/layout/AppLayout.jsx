@@ -18,6 +18,7 @@ function AppLayout() {
                 <nav>
                     <Link to="/dashboard">Dashboard</Link>
                     <Link to="/clients">Clients</Link>
+                    <Link to="/products">Products</Link>
                 </nav>
             </aside>
 
