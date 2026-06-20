@@ -11,3 +11,15 @@ export const createClientRequest = async (clientData) => {
 
     return response.data;
 };
+
+export const updateClientRequest = async (id, clientData) => {
+    const response = await apiClient.put(`/clients/${id}`, clientData);
+
+    return response.data;
+};
+
+export const deleteClientRequest = async (id) => {
+    const response = await apiClient.delete(`/clients/${id}`);
+
+    return response.data;
+};

@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react';
 
-import { createClientRequest, getClientsRequest } from '../api/clientApi';
+import {
+    createClientRequest,
+    deleteClientRequest,
+    getClientsRequest,
+    updateClientRequest,
+} from '../api/clientApi';
 
 const emptyForm = {
     client_type: 'person',
@@ -19,6 +24,7 @@ function ClientsPage() {
     const [clients, setClients] = useState([]);
     const [formData, setFormData] = useState(emptyForm);
     const [showForm, setShowForm] = useState(false);
+    const [editingClientId, setEditingClientId] = useState(null);
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState('');
@@ -52,6 +58,31 @@ function ClientsPage() {
         }));
     };
 
+    const startEdit = (client) => {
+        setEditingClientId(client.id);
+        setShowForm(true);
+
+        setFormData({
+            client_type: client.client_type || 'person',
+            name: client.name || '',
+            father_name: client.father_name || '',
+            cnic: client.cnic || '',
+            contact_number: client.contact_number || '',
+            email: client.email || '',
+            address: client.address || '',
+            dob: client.dob ? client.dob.slice(0, 10) : '',
+            landline: client.landline || '',
+            tax_status: client.tax_status || 'non_filer',
+        });
+    };
+
+    const resetForm = () => {
+        setEditingClientId(null);
+        setFormData(emptyForm);
+        setShowForm(false);
+        setFormError('');
+    };
+
     const handleSubmit = async (event) => {
         event.preventDefault();
 
@@ -59,13 +90,16 @@ function ClientsPage() {
         setSaving(true);
 
         try {
-            await createClientRequest(formData);
+            if (editingClientId) {
+                await updateClientRequest(editingClientId, formData);
+            } else {
+                await createClientRequest(formData);
+            }
 
-            setFormData(emptyForm);
-            setShowForm(false);
+            resetForm();
             await loadClients();
         } catch (err) {
-            setFormError(err.response?.data?.message || 'Failed to create client');
+            setFormError(err.response?.data?.message || 'Failed to save client');
         } finally {
             setSaving(false);
         }
@@ -79,14 +113,23 @@ function ClientsPage() {
                     <p>Manage customers and company clients.</p>
                 </div>
 
-                <button type="button" onClick={() => setShowForm((current) => !current)}>
+                <button
+                    type="button"
+                    onClick={() => {
+                        if (showForm) {
+                            resetForm();
+                        } else {
+                            setShowForm(true);
+                        }
+                    }}
+                >
                     {showForm ? 'Close Form' : 'Add Client'}
                 </button>
             </div>
 
             {showForm && (
                 <form className="form-card" onSubmit={handleSubmit}>
-                    <h2>Add Client</h2>
+                    <h2>{editingClientId ? 'Edit Client' : 'Add Client'}</h2>
 
                     {formError && <div className="error-message">{formError}</div>}
 
@@ -192,7 +235,7 @@ function ClientsPage() {
 
                     <div className="form-actions">
                         <button type="submit" disabled={saving}>
-                            {saving ? 'Saving...' : 'Save Client'}
+                            {saving ? 'Saving...' : editingClientId ? 'Update Client' : 'Save Client'}
                         </button>
                     </div>
                 </form>
@@ -213,6 +256,7 @@ function ClientsPage() {
                             <th>Contact</th>
                             <th>Email</th>
                             <th>Tax Status</th>
+                            <th>Actions</th>
                         </tr>
                         </thead>
 
@@ -225,12 +269,22 @@ function ClientsPage() {
                                 <td>{client.contact_number}</td>
                                 <td>{client.email}</td>
                                 <td>{client.tax_status}</td>
+                                <td>
+                                    <div className="table-actions">
+                                        <button type="button" onClick={() => startEdit(client)}>
+                                            Edit
+                                        </button>
+                                        <button type="button" onClick={() => handleDelete(client)}>
+                                            Delete
+                                        </button>
+                                    </div>
+                                </td>
                             </tr>
                         ))}
 
                         {clients.length === 0 && (
                             <tr>
-                                <td colSpan="6">No clients found.</td>
+                                <td colSpan="7">No clients found.</td>
                             </tr>
                         )}
                         </tbody>
@@ -240,5 +294,20 @@ function ClientsPage() {
         </div>
     );
 }
+
+const handleDelete = async (client) => {
+    const confirmed = window.confirm(`Delete client "${client.name}"?`);
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+        await deleteClientRequest(client.id);
+        await loadClients();
+    } catch (err) {
+        setError(err.response?.data?.message || 'Failed to delete client');
+    }
+};
 
 export default ClientsPage;
