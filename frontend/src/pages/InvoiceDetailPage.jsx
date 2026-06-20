@@ -1,12 +1,22 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
-import { getInvoiceRequest } from '../api/invoiceApi';
+import {
+    applyInvoicePaymentRequest,
+    getInvoicePaymentsRequest,
+    getInvoiceRequest,
+} from '../api/invoiceApi';
 
 function InvoiceDetailPage() {
     const { id } = useParams();
 
     const [invoice, setInvoice] = useState(null);
+    const [payments, setPayments] = useState([]);
+    const [paymentAmount, setPaymentAmount] = useState('');
+    const [paymentMethod, setPaymentMethod] = useState('cash');
+    const [paymentNotes, setPaymentNotes] = useState('');
+    const [savingPayment, setSavingPayment] = useState(false);
+    const [paymentError, setPaymentError] = useState('');
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
 
@@ -15,9 +25,13 @@ function InvoiceDetailPage() {
             setLoading(true);
             setError('');
 
-            const data = await getInvoiceRequest(id);
+            const [invoiceData, paymentsData] = await Promise.all([
+                getInvoiceRequest(id),
+                getInvoicePaymentsRequest(id),
+            ]);
 
-            setInvoice(data.invoice);
+            setInvoice(invoiceData.invoice);
+            setPayments(paymentsData.payments);
         } catch (err) {
             setError(err.response?.data?.message || 'Failed to load invoice');
         } finally {
@@ -25,6 +39,30 @@ function InvoiceDetailPage() {
         }
     };
 
+    const handleApplyPayment = async (event) => {
+        event.preventDefault();
+
+        setPaymentError('');
+        setSavingPayment(true);
+
+        try {
+            await applyInvoicePaymentRequest(id, {
+                amount: paymentAmount,
+                payment_method: paymentMethod,
+                notes: paymentNotes,
+            });
+
+            setPaymentAmount('');
+            setPaymentMethod('cash');
+            setPaymentNotes('');
+
+            await loadInvoice();
+        } catch (err) {
+            setPaymentError(err.response?.data?.message || 'Failed to apply payment');
+        } finally {
+            setSavingPayment(false);
+        }
+    };
     useEffect(() => {
         loadInvoice();
     }, [id]);
@@ -137,7 +175,88 @@ function InvoiceDetailPage() {
                         <span>Grand Total</span>
                         <strong>{invoice.grand_total}</strong>
                     </div>
+                    {invoice.payment_status !== 'paid' && (
+                        <form className="form-card payment-form" onSubmit={handleApplyPayment}>
+                            <h2>Apply Payment</h2>
 
+                            {paymentError && <div className="error-message">{paymentError}</div>}
+
+                            <div className="form-grid">
+                                <label>
+                                    Amount *
+                                    <input
+                                        type="number"
+                                        min="0"
+                                        step="0.01"
+                                        max={invoice.balance_due}
+                                        value={paymentAmount}
+                                        onChange={(event) => setPaymentAmount(event.target.value)}
+                                    />
+                                </label>
+
+                                <label>
+                                    Payment Method
+                                    <select
+                                        value={paymentMethod}
+                                        onChange={(event) => setPaymentMethod(event.target.value)}
+                                    >
+                                        <option value="cash">Cash</option>
+                                        <option value="bank_transfer">Bank Transfer</option>
+                                        <option value="card">Card</option>
+                                        <option value="cheque">Cheque</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </label>
+
+                                <label className="full-width">
+                                    Notes
+                                    <textarea
+                                        value={paymentNotes}
+                                        onChange={(event) => setPaymentNotes(event.target.value)}
+                                    />
+                                </label>
+                            </div>
+
+                            <div className="form-actions">
+                                <button type="submit" disabled={savingPayment}>
+                                    {savingPayment ? 'Applying...' : 'Apply Payment'}
+                                </button>
+                            </div>
+                        </form>
+                    )}
+                    <div className="form-card">
+                        <h2>Payment History</h2>
+
+                        {payments.length === 0 ? (
+                            <p>No payments recorded.</p>
+                        ) : (
+                            <div className="table-card">
+                                <table>
+                                    <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Amount</th>
+                                        <th>Method</th>
+                                        <th>Received By</th>
+                                        <th>Notes</th>
+                                    </tr>
+                                    </thead>
+
+                                    <tbody>
+                                    {payments.map((payment) => (
+                                        <tr key={payment.id}>
+                                            <td>{payment.payment_date?.slice(0, 10)}</td>
+                                            <td>{payment.amount}</td>
+                                            <td>{payment.payment_method}</td>
+                                            <td>{payment.received_by_name}</td>
+                                            <td>{payment.notes}</td>
+                                        </tr>
+                                    ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        )}
+                    </div>
                     <div>
                         <span>Paid</span>
                         <strong>{invoice.paid_amount}</strong>
