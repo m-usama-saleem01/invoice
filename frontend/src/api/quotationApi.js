@@ -17,3 +17,8 @@ export const createQuotationRequest = async (quotationData) => {
 
     return response.data;
 };
+export const convertQuotationToInvoiceRequest = async (id) => {
+    const response = await apiClient.post(`/quotations/${id}/convert-to-invoice`);
+
+    return response.data;
+};

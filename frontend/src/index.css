@@ -393,3 +393,25 @@ a {
 .document-totals {
   margin-top: 20px;
 }
+
+/*invoices convert*/
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.primary-action-button {
+  padding: 10px 14px;
+  background: #222;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.primary-action-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}

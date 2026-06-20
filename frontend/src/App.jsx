@@ -9,6 +9,8 @@ import ProductsPage from './pages/ProductsPage';
 import QuotationsPage from './pages/QuotationsPage';
 import QuotationFormPage from './pages/QuotationFormPage';
 import QuotationDetailPage from './pages/QuotationDetailPage';
+import InvoicesPage from './pages/InvoicesPage';
+import InvoiceDetailPage from './pages/InvoiceDetailPage';
 
 function App() {
     return (
@@ -30,6 +32,8 @@ function App() {
                     <Route path="/quotations" element={<QuotationsPage />} />
                     <Route path="/quotations/new" element={<QuotationFormPage />} />
                     <Route path="/quotations/:id" element={<QuotationDetailPage />} />
+                    <Route path="/invoices" element={<InvoicesPage />} />
+                    <Route path="/invoices/:id" element={<InvoiceDetailPage />} />
                 </Route>
             </Routes>
         </BrowserRouter>

@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 
-import { getQuotationRequest } from '../api/quotationApi';
+import {
+    convertQuotationToInvoiceRequest,
+    getQuotationRequest,
+} from '../api/quotationApi';
 
 function QuotationDetailPage() {
     const { id } = useParams();
-
+    const navigate = useNavigate();
+    const [converting, setConverting] = useState(false);
     const [quotation, setQuotation] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
@@ -29,6 +33,21 @@ function QuotationDetailPage() {
         loadQuotation();
     }, [id]);
 
+    const handleConvertToInvoice = async () => {
+        try {
+            setConverting(true);
+            setError('');
+
+            const data = await convertQuotationToInvoiceRequest(id);
+
+            navigate(`/invoices/${data.invoice.id}`);
+        } catch (err) {
+            setError(err.response?.data?.message || 'Failed to convert quotation');
+        } finally {
+            setConverting(false);
+        }
+    };
+
     if (loading) {
         return <p>Loading quotation...</p>;
     }
@@ -49,9 +68,22 @@ function QuotationDetailPage() {
                     <p>{quotation.quote_number}</p>
                 </div>
 
-                <Link className="primary-link-button" to="/quotations">
-                    Back to List
-                </Link>
+                <div className="header-actions">
+                    {quotation.status !== 'converted' && (
+                        <button
+                            type="button"
+                            className="primary-action-button"
+                            onClick={handleConvertToInvoice}
+                            disabled={converting}
+                        >
+                            {converting ? 'Converting...' : 'Convert to Invoice'}
+                        </button>
+                    )}
+
+                    <Link className="primary-link-button" to="/quotations">
+                        Back to List
+                    </Link>
+                </div>
             </div>
 
             <div className="document-preview">
