@@ -6,6 +6,9 @@ import DashboardPage from './pages/DashboardPage';
 import ClientsPage from './pages/ClientsPage';
 import ProtectedRoute from './routes/ProtectedRoute.jsx';
 import ProductsPage from './pages/ProductsPage';
+import QuotationsPage from './pages/QuotationsPage';
+import QuotationFormPage from './pages/QuotationFormPage';
+import QuotationDetailPage from './pages/QuotationDetailPage';
 
 function App() {
     return (
@@ -24,6 +27,9 @@ function App() {
                     <Route path="/dashboard" element={<DashboardPage />} />
                     <Route path="/clients" element={<ClientsPage />} />
                     <Route path="/products" element={<ProductsPage />} />
+                    <Route path="/quotations" element={<QuotationsPage />} />
+                    <Route path="/quotations/new" element={<QuotationFormPage />} />
+                    <Route path="/quotations/:id" element={<QuotationDetailPage />} />
                 </Route>
             </Routes>
         </BrowserRouter>

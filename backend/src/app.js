@@ -6,6 +6,7 @@ const testRoutes = require('./routes/testRoutes');
 const authRoutes = require('./routes/authRoutes');
 const clientRoutes = require('./routes/clientRoutes');
 const productRoutes = require('./routes/productRoutes');
+const quotationRoutes = require('./routes/quotationRoutes');
 
 const app = express();
 
@@ -23,6 +24,8 @@ app.use('/api', testRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/clients', clientRoutes);
 app.use('/api/products', productRoutes);
+app.use('/api/quotations', quotationRoutes);
+
 
 const PORT = process.env.PORT || 5000;
 
