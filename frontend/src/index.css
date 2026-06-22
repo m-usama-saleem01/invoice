@@ -419,3 +419,48 @@ a {
 .payment-form {
   margin-top: 20px;
 }
+
+/*Print*/
+.secondary-action-button {
+  padding: 10px 14px;
+  background: white;
+  color: #222;
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+@media print {
+  body {
+    background: white;
+  }
+
+  .sidebar,
+  .topbar,
+  .page-header,
+  .payment-form,
+  .no-print {
+    display: none !important;
+  }
+
+  .app-layout {
+    display: block;
+  }
+
+  .main-content {
+    width: 100%;
+  }
+
+  .page-content {
+    padding: 0;
+  }
+
+  .document-preview {
+    border: none;
+    padding: 0;
+  }
+
+  .table-card {
+    border: none;
+  }
+}

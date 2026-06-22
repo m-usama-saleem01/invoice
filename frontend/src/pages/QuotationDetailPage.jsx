@@ -69,6 +69,13 @@ function QuotationDetailPage() {
                 </div>
 
                 <div className="header-actions">
+                    <button
+                        type="button"
+                        className="secondary-action-button no-print"
+                        onClick={() => window.print()}
+                    >
+                        Print
+                    </button>
                     {quotation.status !== 'converted' && (
                         <button
                             type="button"

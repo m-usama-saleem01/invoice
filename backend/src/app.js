@@ -9,6 +9,7 @@ const productRoutes = require('./routes/productRoutes');
 const quotationRoutes = require('./routes/quotationRoutes');
 const invoiceRoutes = require('./routes/invoiceRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
+const reportRoutes = require('./routes/reportRoutes');
 
 const app = express();
 
@@ -29,7 +30,7 @@ app.use('/api/products', productRoutes);
 app.use('/api/quotations', quotationRoutes);
 app.use('/api/invoices', invoiceRoutes);
 app.use('/api/invoices/:id/payments', paymentRoutes);
-
+app.use('/api/reports', reportRoutes);
 
 
 const PORT = process.env.PORT || 5000;

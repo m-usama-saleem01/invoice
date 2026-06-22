@@ -87,9 +87,19 @@ function InvoiceDetailPage() {
                     <p>{invoice.invoice_number}</p>
                 </div>
 
-                <Link className="primary-link-button" to="/invoices">
-                    Back to List
-                </Link>
+                <div className="header-actions">
+                    <button
+                        type="button"
+                        className="secondary-action-button no-print"
+                        onClick={() => window.print()}
+                    >
+                        Print
+                    </button>
+
+                    <Link className="primary-link-button" to="/invoices">
+                        Back to List
+                    </Link>
+                </div>
             </div>
 
             <div className="document-preview">
