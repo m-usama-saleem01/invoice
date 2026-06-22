@@ -3,6 +3,7 @@ const {
     getQuotationById,
     createQuotation,
 } = require('../services/quotationService');
+const { createAuditLog } = require('../services/auditService');
 
 const listQuotations = async (req, res) => {
     try {
@@ -71,6 +72,16 @@ const addQuotation = async (req, res) => {
         res.status(201).json({
             message: 'Quotation created successfully',
             quotation,
+        });
+        await createAuditLog({
+            userId: req.user.userId,
+            action: 'create_quotation',
+            entityType: 'quotation',
+            entityId: quotation.id,
+            details: {
+                quote_number: quotation.quote_number,
+                client_id: quotation.client_id,
+            },
         });
     } catch (error) {
         res.status(500).json({

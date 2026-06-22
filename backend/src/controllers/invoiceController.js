@@ -4,6 +4,7 @@ const {
     createInvoice,
     createInvoiceFromQuotation,
 } = require('../services/invoiceService');
+const { createAuditLog } = require('../services/auditService');
 
 const listInvoices = async (req, res) => {
     try {
@@ -73,6 +74,16 @@ const addInvoice = async (req, res) => {
             message: 'Invoice created successfully',
             invoice,
         });
+        await createAuditLog({
+            userId: req.user.userId,
+            action: 'create_invoice',
+            entityType: 'invoice',
+            entityId: invoice.id,
+            details: {
+                invoice_number: invoice.invoice_number,
+                client_id: invoice.client_id,
+            },
+        });
     } catch (error) {
         res.status(500).json({
             message: 'Failed to create invoice',
@@ -91,6 +102,16 @@ const convertQuotationToInvoice = async (req, res) => {
         res.status(201).json({
             message: 'Invoice created from quotation successfully',
             invoice,
+        });
+        await createAuditLog({
+            userId: req.user.userId,
+            action: 'convert_quotation_to_invoice',
+            entityType: 'invoice',
+            entityId: invoice.id,
+            details: {
+                invoice_number: invoice.invoice_number,
+                quotation_id: req.params.id,
+            },
         });
     } catch (error) {
         res.status(500).json({

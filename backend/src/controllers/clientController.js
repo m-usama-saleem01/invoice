@@ -5,6 +5,7 @@ const {
     updateClient,
     deleteClient,
 } = require('../services/clientService');
+const { createAuditLog } = require('../services/auditService');
 
 const listClients = async (req, res) => {
     try {
@@ -60,6 +61,15 @@ const addClient = async (req, res) => {
             message: 'Client created successfully',
             client,
         });
+        await createAuditLog({
+            userId: req.user.userId,
+            action: 'create_client',
+            entityType: 'client',
+            entityId: client.id,
+            details: {
+                name: client.name,
+            },
+        });
     } catch (error) {
         res.status(500).json({
             message: 'Failed to create client',
@@ -92,6 +102,15 @@ const editClient = async (req, res) => {
             message: 'Client updated successfully',
             client,
         });
+        await createAuditLog({
+            userId: req.user.userId,
+            action: 'update_client',
+            entityType: 'client',
+            entityId: client.id,
+            details: {
+                name: client.name,
+            },
+        });
     } catch (error) {
         res.status(500).json({
             message: 'Failed to update client',
@@ -111,6 +130,15 @@ const removeClient = async (req, res) => {
         }
 
         await deleteClient(req.params.id);
+        await createAuditLog({
+            userId: req.user.userId,
+            action: 'delete_client',
+            entityType: 'client',
+            entityId: req.params.id,
+            details: {
+                name: existingClient.name,
+            },
+        });
 
         res.json({
             message: 'Client deleted successfully',
