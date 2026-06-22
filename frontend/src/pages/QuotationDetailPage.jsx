@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { hasPermission } from '../utils/permissions';
 
 import {
     convertQuotationToInvoiceRequest,
@@ -76,7 +77,7 @@ function QuotationDetailPage() {
                     >
                         Print
                     </button>
-                    {quotation.status !== 'converted' && (
+                    {quotation.status !== 'converted'  && hasPermission('create_invoices') && (
                         <button
                             type="button"
                             className="primary-action-button"

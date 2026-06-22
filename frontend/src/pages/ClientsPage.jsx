@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-
+import { hasPermission } from '../utils/permissions';
 import {
     createClientRequest,
     deleteClientRequest,
@@ -112,19 +112,20 @@ function ClientsPage() {
                     <h1>Clients</h1>
                     <p>Manage customers and company clients.</p>
                 </div>
-
-                <button
-                    type="button"
-                    onClick={() => {
-                        if (showForm) {
-                            resetForm();
-                        } else {
-                            setShowForm(true);
-                        }
-                    }}
-                >
-                    {showForm ? 'Close Form' : 'Add Client'}
-                </button>
+                {hasPermission('create_clients') && (
+                    <button
+                        type="button"
+                        onClick={() => {
+                            if (showForm) {
+                                resetForm();
+                            } else {
+                                setShowForm(true);
+                            }
+                        }}
+                    >
+                        {showForm ? 'Close Form' : 'Add Client'}
+                    </button>
+                )}
             </div>
 
             {showForm && (
@@ -271,12 +272,17 @@ function ClientsPage() {
                                 <td>{client.tax_status}</td>
                                 <td>
                                     <div className="table-actions">
-                                        <button type="button" onClick={() => startEdit(client)}>
-                                            Edit
-                                        </button>
-                                        <button type="button" onClick={() => handleDelete(client)}>
-                                            Delete
-                                        </button>
+                                        {hasPermission('edit_clients') && (
+                                            <button type="button" onClick={() => startEdit(client)}>
+                                                Edit
+                                            </button>
+                                        )}
+
+                                        {hasPermission('delete_clients') && (
+                                            <button type="button" onClick={() => handleDelete(client)}>
+                                                Delete
+                                            </button>
+                                        )}
                                     </div>
                                 </td>
                             </tr>

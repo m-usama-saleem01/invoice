@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { hasPermission } from '../utils/permissions';
 
 import { getQuotationsRequest } from '../api/quotationApi';
 
@@ -34,10 +35,11 @@ function QuotationsPage() {
                     <h1>Quotations</h1>
                     <p>Create and manage customer quotations.</p>
                 </div>
-
-                <Link className="primary-link-button" to="/quotations/new">
-                    New Quotation
-                </Link>
+                {hasPermission('create_quotations') && (
+                    <Link className="primary-link-button" to="/quotations/new">
+                        New Quotation
+                    </Link>
+                )}
             </div>
 
             {loading && <p>Loading quotations...</p>}

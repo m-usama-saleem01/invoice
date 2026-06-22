@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { hasPermission } from '../utils/permissions';
 
 import {
     applyInvoicePaymentRequest,
@@ -185,7 +186,7 @@ function InvoiceDetailPage() {
                         <span>Grand Total</span>
                         <strong>{invoice.grand_total}</strong>
                     </div>
-                    {invoice.payment_status !== 'paid' && (
+                    {invoice.payment_status !== 'paid' && hasPermission('manage_payments') && (
                         <form className="form-card payment-form" onSubmit={handleApplyPayment}>
                             <h2>Apply Payment</h2>
 

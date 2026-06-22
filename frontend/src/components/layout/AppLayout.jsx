@@ -1,4 +1,5 @@
 import { Link, Outlet, useNavigate } from 'react-router-dom';
+import { hasPermission } from '../../utils/permissions';
 
 function AppLayout() {
     const navigate = useNavigate();
@@ -17,11 +18,26 @@ function AppLayout() {
 
                 <nav>
                     <Link to="/dashboard">Dashboard</Link>
-                    <Link to="/clients">Clients</Link>
-                    <Link to="/products">Products</Link>
-                    <Link to="/quotations">Quotations</Link>
-                    <Link to="/invoices">Invoices</Link>
-                    <Link to="/reports">Reports</Link>
+
+                    {hasPermission('view_clients') && (
+                        <Link to="/clients">Clients</Link>
+                    )}
+
+                    {hasPermission('view_products') && (
+                        <Link to="/products">Products</Link>
+                    )}
+
+                    {hasPermission('view_quotations') && (
+                        <Link to="/quotations">Quotations</Link>
+                    )}
+
+                    {hasPermission('view_invoices') && (
+                        <Link to="/invoices">Invoices</Link>
+                    )}
+
+                    {hasPermission('view_reports') && (
+                        <Link to="/reports">Reports</Link>
+                    )}
                 </nav>
             </aside>
 

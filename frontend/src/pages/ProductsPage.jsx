@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { hasPermission } from '../utils/permissions';
 
 import {
     createProductRequest,
@@ -117,19 +118,20 @@ function ProductsPage() {
                     <h1>Products & Services</h1>
                     <p>Manage physical products, services, prices, and stock.</p>
                 </div>
-
-                <button
-                    type="button"
-                    onClick={() => {
-                        if (showForm) {
-                            resetForm();
-                        } else {
-                            setShowForm(true);
-                        }
-                    }}
-                >
-                    {showForm ? 'Close Form' : 'Add Product'}
-                </button>
+                {hasPermission('create_products') && (
+                    <button
+                        type="button"
+                        onClick={() => {
+                            if (showForm) {
+                                resetForm();
+                            } else {
+                                setShowForm(true);
+                            }
+                        }}
+                    >
+                        {showForm ? 'Close Form' : 'Add Product'}
+                    </button>
+                )}
             </div>
 
             {showForm && (
@@ -235,12 +237,17 @@ function ProductsPage() {
                                 <td>{product.description}</td>
                                 <td>
                                     <div className="table-actions">
-                                        <button type="button" onClick={() => startEdit(product)}>
-                                            Edit
-                                        </button>
-                                        <button type="button" onClick={() => handleDelete(product)}>
-                                            Delete
-                                        </button>
+                                        {hasPermission('edit_products') && (
+                                            <button type="button" onClick={() => startEdit(product)}>
+                                                Edit
+                                            </button>
+                                        )}
+
+                                        {hasPermission('delete_products') && (
+                                            <button type="button" onClick={() => handleDelete(product)}>
+                                                Delete
+                                            </button>
+                                        )}
                                     </div>
                                 </td>
                             </tr>
