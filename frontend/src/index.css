@@ -464,3 +464,8 @@ a {
     border: none;
   }
 }
+
+/*reports*/
+.statement-box {
+  margin-top: 20px;
+}

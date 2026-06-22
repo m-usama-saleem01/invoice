@@ -11,6 +11,7 @@ import QuotationFormPage from './pages/QuotationFormPage';
 import QuotationDetailPage from './pages/QuotationDetailPage';
 import InvoicesPage from './pages/InvoicesPage';
 import InvoiceDetailPage from './pages/InvoiceDetailPage';
+import ReportsPage from './pages/ReportsPage';
 
 function App() {
     return (
@@ -34,6 +35,7 @@ function App() {
                     <Route path="/quotations/:id" element={<QuotationDetailPage />} />
                     <Route path="/invoices" element={<InvoicesPage />} />
                     <Route path="/invoices/:id" element={<InvoiceDetailPage />} />
+                    <Route path="/reports" element={<ReportsPage />} />
                 </Route>
             </Routes>
         </BrowserRouter>

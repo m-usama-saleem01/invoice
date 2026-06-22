@@ -21,6 +21,7 @@ function AppLayout() {
                     <Link to="/products">Products</Link>
                     <Link to="/quotations">Quotations</Link>
                     <Link to="/invoices">Invoices</Link>
+                    <Link to="/reports">Reports</Link>
                 </nav>
             </aside>
 
