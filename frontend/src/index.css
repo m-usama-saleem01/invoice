@@ -478,3 +478,28 @@ a {
   margin-bottom: 16px;
   border-radius: 4px;
 }
+
+/*dashboard summary cards*/
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.summary-card {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.summary-card span {
+  display: block;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.summary-card strong {
+  display: block;
+  font-size: 28px;
+}

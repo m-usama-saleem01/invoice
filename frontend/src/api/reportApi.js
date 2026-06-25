@@ -17,3 +17,9 @@ export const getCustomerStatementRequest = async (clientId) => {
 
     return response.data;
 };
+
+export const getDashboardSummaryRequest = async () => {
+    const response = await apiClient.get('/reports/dashboard-summary');
+
+    return response.data;
+};
