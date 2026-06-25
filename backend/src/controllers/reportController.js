@@ -2,6 +2,7 @@ const {
     getCustomerSalesReport,
     getCustomerStatement,
     getUnpaidInvoicesReport,
+    getDashboardSummary,
 } = require('../services/reportService');
 
 const customerSalesReport = async (req, res) => {
@@ -58,8 +59,25 @@ const unpaidInvoicesReport = async (req, res) => {
     }
 };
 
+const dashboardSummary = async (req, res) => {
+    try {
+        const summary = await getDashboardSummary();
+
+        res.json({
+            message: 'Dashboard summary fetched successfully',
+            summary,
+        });
+    } catch (error) {
+        res.status(500).json({
+            message: 'Failed to fetch dashboard summary',
+            error: error.message,
+        });
+    }
+};
+
 module.exports = {
     customerSalesReport,
     customerStatement,
     unpaidInvoicesReport,
+    dashboardSummary,
 };

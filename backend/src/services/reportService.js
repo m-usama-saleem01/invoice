@@ -118,8 +118,54 @@ const getUnpaidInvoicesReport = async () => {
     return rows;
 };
 
+const getDashboardSummary = async () => {
+    const [[clientCount]] = await db.query(
+        `
+    SELECT COUNT(*) AS total_clients
+    FROM clients
+    `
+    );
+
+    const [[productCount]] = await db.query(
+        `
+    SELECT COUNT(*) AS total_products
+    FROM products
+    WHERE is_active = TRUE
+    `
+    );
+
+    const [[quotationCount]] = await db.query(
+        `
+    SELECT COUNT(*) AS total_quotations
+    FROM quotations
+    `
+    );
+
+    const [[invoiceSummary]] = await db.query(
+        `
+    SELECT
+      COUNT(*) AS total_invoices,
+      COALESCE(SUM(grand_total), 0) AS total_invoice_amount,
+      COALESCE(SUM(paid_amount), 0) AS total_paid,
+      COALESCE(SUM(balance_due), 0) AS total_balance
+    FROM invoices
+    `
+    );
+
+    return {
+        total_clients: clientCount.total_clients,
+        total_products: productCount.total_products,
+        total_quotations: quotationCount.total_quotations,
+        total_invoices: invoiceSummary.total_invoices,
+        total_invoice_amount: invoiceSummary.total_invoice_amount,
+        total_paid: invoiceSummary.total_paid,
+        total_balance: invoiceSummary.total_balance,
+    };
+};
+
 module.exports = {
     getCustomerSalesReport,
     getCustomerStatement,
     getUnpaidInvoicesReport,
+    getDashboardSummary,
 };
