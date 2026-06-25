@@ -13,6 +13,7 @@ import InvoicesPage from './pages/InvoicesPage';
 import InvoiceDetailPage from './pages/InvoiceDetailPage';
 import ReportsPage from './pages/ReportsPage';
 import AuditLogsPage from './pages/AuditLogsPage';
+import UsersPage from './pages/UsersPage';
 
 function App() {
     return (
@@ -38,6 +39,7 @@ function App() {
                     <Route path="/invoices/:id" element={<InvoiceDetailPage />} />
                     <Route path="/reports" element={<ReportsPage />} />
                     <Route path="/audit-logs" element={<AuditLogsPage />} />
+                    <Route path="/users" element={<UsersPage />} />
                 </Route>
             </Routes>
         </BrowserRouter>
