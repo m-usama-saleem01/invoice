@@ -51,6 +51,15 @@ const addUser = async (req, res) => {
             });
         }
 
+        const roles = await getRoles();
+        const roleExists = roles.some((role) => String(role.id) === String(role_id));
+
+        if (!roleExists) {
+            return res.status(400).json({
+                message: 'Invalid role selected',
+            });
+        }
+
         const user = await createUser(req.body);
 
         await createAuditLog({
@@ -70,6 +79,12 @@ const addUser = async (req, res) => {
             user,
         });
     } catch (error) {
+        if (error.code === 'ER_DUP_ENTRY') {
+            return res.status(400).json({
+                message: 'A user with this email already exists',
+            });
+        }
+
         res.status(500).json({
             message: 'Failed to create user',
             error: error.message,
@@ -95,6 +110,15 @@ const editUser = async (req, res) => {
             });
         }
 
+        const roles = await getRoles();
+        const roleExists = roles.some((role) => String(role.id) === String(role_id));
+
+        if (!roleExists) {
+            return res.status(400).json({
+                message: 'Invalid role selected',
+            });
+        }
+
         const user = await updateUser(req.params.id, req.body);
 
         await createAuditLog({
@@ -114,8 +138,14 @@ const editUser = async (req, res) => {
             user,
         });
     } catch (error) {
+        if (error.code === 'ER_DUP_ENTRY') {
+            return res.status(400).json({
+                message: 'A user with this email already exists',
+            });
+        }
+
         res.status(500).json({
-            message: 'Failed to update user',
+            message: 'Failed to create user',
             error: error.message,
         });
     }

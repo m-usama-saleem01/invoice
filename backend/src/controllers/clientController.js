@@ -71,11 +71,17 @@ const addClient = async (req, res) => {
             },
         });
     } catch (error) {
-        res.status(500).json({
-            message: 'Failed to create client',
-            error: error.message,
+    if (error.code === 'ER_DUP_ENTRY') {
+        return res.status(400).json({
+            message: 'A client with this CNIC or email already exists',
         });
     }
+
+    res.status(500).json({
+        message: 'Failed to create client',
+        error: error.message,
+    });
+}
 };
 
 const editClient = async (req, res) => {
@@ -112,6 +118,12 @@ const editClient = async (req, res) => {
             },
         });
     } catch (error) {
+        if (error.code === 'ER_DUP_ENTRY') {
+            return res.status(400).json({
+                message: 'A client with this CNIC or email already exists',
+            });
+        }
+
         res.status(500).json({
             message: 'Failed to update client',
             error: error.message,

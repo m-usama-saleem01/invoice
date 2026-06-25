@@ -61,6 +61,18 @@ const addProduct = async (req, res) => {
             });
         }
 
+        if (Number(price) < 0) {
+            return res.status(400).json({
+                message: 'Price cannot be negative',
+            });
+        }
+
+        if (product_type === 'physical' && Number(req.body.stock_quantity || 0) < 0) {
+            return res.status(400).json({
+                message: 'Stock quantity cannot be negative',
+            });
+        }
+
         const product = await createProduct(req.body);
 
         res.status(201).json({
@@ -96,6 +108,18 @@ const editProduct = async (req, res) => {
         if (!['physical', 'service'].includes(product_type)) {
             return res.status(400).json({
                 message: 'Product type must be physical or service',
+            });
+        }
+
+        if (Number(price) < 0) {
+            return res.status(400).json({
+                message: 'Price cannot be negative',
+            });
+        }
+
+        if (product_type === 'physical' && Number(req.body.stock_quantity || 0) < 0) {
+            return res.status(400).json({
+                message: 'Stock quantity cannot be negative',
             });
         }
 
@@ -143,6 +167,11 @@ const updateStock = async (req, res) => {
         if (stock_quantity === undefined || stock_quantity === '') {
             return res.status(400).json({
                 message: 'Stock quantity is required',
+            });
+        }
+        if (Number(stock_quantity) < 0) {
+            return res.status(400).json({
+                message: 'Stock quantity cannot be negative',
             });
         }
 

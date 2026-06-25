@@ -53,9 +53,8 @@ const addInvoicePayment = async (req, res) => {
             },
         });
     } catch (error) {
-        res.status(500).json({
-            message: 'Failed to apply payment',
-            error: error.message,
+        res.status(400).json({
+            message: error.message || 'Failed to apply payment',
         });
     }
 };
