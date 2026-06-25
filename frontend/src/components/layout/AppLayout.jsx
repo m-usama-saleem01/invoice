@@ -38,6 +38,10 @@ function AppLayout() {
                     {hasPermission('view_reports') && (
                         <Link to="/reports">Reports</Link>
                     )}
+                    
+                    {hasPermission('view_audit_logs') && (
+                        <Link to="/audit-logs">Audit Logs</Link>
+                    )}
                 </nav>
             </aside>
 
