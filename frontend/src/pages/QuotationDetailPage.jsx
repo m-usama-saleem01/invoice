@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { hasPermission } from '../utils/permissions';
-
+import { getSettingsRequest } from '../api/settingsApi';
 import {
     convertQuotationToInvoiceRequest,
     getQuotationRequest,
@@ -14,15 +14,20 @@ function QuotationDetailPage() {
     const [quotation, setQuotation] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [settings, setSettings] = useState(null);
 
     const loadQuotation = async () => {
         try {
             setLoading(true);
             setError('');
 
-            const data = await getQuotationRequest(id);
+            const [quotationData, settingsData] = await Promise.all([
+                getQuotationRequest(id),
+                getSettingsRequest(),
+            ]);
 
-            setQuotation(data.quotation);
+            setQuotation(quotationData.quotation);
+            setSettings(settingsData.settings);
         } catch (err) {
             setError(err.response?.data?.message || 'Failed to load quotation');
         } finally {
@@ -97,8 +102,11 @@ function QuotationDetailPage() {
             <div className="document-preview">
                 <div className="document-header">
                     <div>
-                        <h2>Your Company Name</h2>
-                        <p>Company address and contact will go here.</p>
+                        <h2>{settings?.company_name}</h2>
+                        <p>{settings?.address}</p>
+                        <p>{settings?.phone}</p>
+                        <p>{settings?.email}</p>
+                        <p>{settings?.tax_number}</p>
                     </div>
 
                     <div className="document-meta">

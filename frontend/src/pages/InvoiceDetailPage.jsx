@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { hasPermission } from '../utils/permissions';
-
+import { getSettingsRequest } from '../api/settingsApi';
 import {
     applyInvoicePaymentRequest,
     getInvoicePaymentsRequest,
@@ -20,19 +20,22 @@ function InvoiceDetailPage() {
     const [paymentError, setPaymentError] = useState('');
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+    const [settings, setSettings] = useState(null);
 
     const loadInvoice = async () => {
         try {
             setLoading(true);
             setError('');
 
-            const [invoiceData, paymentsData] = await Promise.all([
+            const [invoiceData, paymentsData, settingsData] = await Promise.all([
                 getInvoiceRequest(id),
                 getInvoicePaymentsRequest(id),
+                getSettingsRequest(),
             ]);
 
             setInvoice(invoiceData.invoice);
             setPayments(paymentsData.payments);
+            setSettings(settingsData.settings);
         } catch (err) {
             setError(err.response?.data?.message || 'Failed to load invoice');
         } finally {
@@ -106,8 +109,11 @@ function InvoiceDetailPage() {
             <div className="document-preview">
                 <div className="document-header">
                     <div>
-                        <h2>Your Company Name</h2>
-                        <p>Company address and contact will go here.</p>
+                        <h2>{settings?.company_name}</h2>
+                        <p>{settings?.address}</p>
+                        <p>{settings?.phone}</p>
+                        <p>{settings?.email}</p>
+                        <p>{settings?.tax_number}</p>
                     </div>
 
                     <div className="document-meta">

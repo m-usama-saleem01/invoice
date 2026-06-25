@@ -46,6 +46,10 @@ function AppLayout() {
                     {hasPermission('manage_users') && (
                         <Link to="/users">Users</Link>
                     )}
+
+                    {hasPermission('manage_settings') && (
+                        <Link to="/settings">Settings</Link>
+                    )}
                 </nav>
             </aside>
 

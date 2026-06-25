@@ -469,3 +469,12 @@ a {
 .statement-box {
   margin-top: 20px;
 }
+
+/*Company settings*/
+.success-message {
+  background: #e8f7ee;
+  color: #176b35;
+  padding: 10px;
+  margin-bottom: 16px;
+  border-radius: 4px;
+}

@@ -14,6 +14,7 @@ import InvoiceDetailPage from './pages/InvoiceDetailPage';
 import ReportsPage from './pages/ReportsPage';
 import AuditLogsPage from './pages/AuditLogsPage';
 import UsersPage from './pages/UsersPage';
+import SettingsPage from './pages/SettingsPage';
 
 function App() {
     return (
@@ -40,6 +41,7 @@ function App() {
                     <Route path="/reports" element={<ReportsPage />} />
                     <Route path="/audit-logs" element={<AuditLogsPage />} />
                     <Route path="/users" element={<UsersPage />} />
+                    <Route path="/settings" element={<SettingsPage />} />
                 </Route>
             </Routes>
         </BrowserRouter>
